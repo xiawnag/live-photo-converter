@@ -145,6 +145,25 @@
   .platforms{display:flex;gap:10px;justify-content:center;margin-top:22px;font-size:13px;color:#6b7789}
   .platforms span{padding:5px 12px;border:1px solid var(--line);border-radius:8px}
 
+  /* 联系作者 */
+  .contact{position:relative;z-index:1;padding:10px 0 70px}
+  .contact-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:34px 38px;
+  }
+  .contact-text h2{font-size:22px;margin-bottom:10px;letter-spacing:-.3px}
+  .contact-text p{font-size:14px;color:var(--dim);line-height:1.7}
+  .contact-text .contact-alt{margin-top:8px;font-size:13px}
+  .contact-text a{color:var(--a1);text-decoration:none}
+  .contact-text a:hover{text-decoration:underline}
+  .contact-qr{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+  .contact-qr img{
+    width:168px;height:168px;border-radius:14px;display:block;
+    background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .contact-qr span{font-size:12px;color:#6b7789}
+
   footer{
     position:relative;z-index:1;border-top:1px solid var(--line);
     padding:30px 0 46px;text-align:center;font-size:13px;color:#5d6a80;
@@ -157,6 +176,7 @@
     .swap{transform:rotate(90deg);margin:0 auto}
     .hero{padding:48px 0 36px}
     .down{padding:40px 22px}
+    .contact-inner{flex-direction:column;text-align:center;padding:28px 22px;gap:22px}
   }
 </style>
 </head>
@@ -281,6 +301,20 @@
     <span>Windows 10 / 11</span>
     <span>macOS 12+</span>
     <span>免费试用</span>
+  </div>
+</section>
+
+<section class="contact wrap">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <h2>遇到问题？直接找我</h2>
+      <p>转换报错、格式不支持、想要新功能，扫码加我，备注「实况转换器」。</p>
+      <p class="contact-alt">也可以到 <a href="https://github.com/xiawnag/live-photo-converter/issues">GitHub Issues</a> 提问，我当天会看。</p>
+    </div>
+    <div class="contact-qr">
+      <img src="qrcode.png" alt="扫码联系作者" width="168" height="168">
+      <span>扫码添加作者</span>
+    </div>
   </div>
 </section>
 
