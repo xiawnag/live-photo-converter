@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1500px;overflow:hidden}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:#07090f;color:#eef3ff;position:relative;
+  }
+  /* 氛围光 */
+  .g1{position:absolute;width:1100px;height:900px;left:-300px;top:-320px;
+    background:radial-gradient(circle,rgba(91,140,255,.30),transparent 62%);filter:blur(10px)}
+  .g2{position:absolute;width:900px;height:800px;right:-260px;top:380px;
+    background:radial-gradient(circle,rgba(53,214,192,.20),transparent 64%);filter:blur(10px)}
+  .g3{position:absolute;width:800px;height:700px;left:120px;bottom:-260px;
+    background:radial-gradient(circle,rgba(139,108,255,.18),transparent 66%);filter:blur(10px)}
+
+  .poster{position:relative;width:1080px;height:1500px;padding:60px 72px 52px;display:flex;flex-direction:column}
+
+  /* 顶部 */
+  .brand{display:flex;align-items:center;justify-content:space-between}
+  .brand-left{display:flex;align-items:center;gap:14px}
+  .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,#5b8cff,#8b6cff);box-shadow:0 8px 26px rgba(91,140,255,.42)}
+  .bname{font-size:27px;font-weight:800;letter-spacing:.5px}
+  .ben{font-size:13px;color:#7f8da8;letter-spacing:2.4px;margin-top:3px}
+  .badge{font-size:14px;color:#9dbaff;border:1px solid rgba(91,140,255,.42);
+    background:rgba(91,140,255,.12);padding:7px 16px;border-radius:999px;font-weight:600}
+
+  /* 标题 */
+  .head{margin-top:44px}
+  .t1{font-size:92px;line-height:1.1;font-weight:800;letter-spacing:-2px}
+  .t1 .hi{background:linear-gradient(100deg,#6f9bff,#9b7bff 55%,#4fe0cb);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .t2{font-size:26px;color:#93a3bd;margin-top:22px;line-height:1.6;font-weight:400}
+
+  /* 主体 */
+  .main{display:flex;gap:52px;margin-top:44px;align-items:center}
+
+  /* 手机 */
+  .phone-wrap{position:relative;flex-shrink:0}
+  .phone{
+    width:408px;height:558px;border-radius:44px;padding:11px;
+    background:linear-gradient(160deg,#2a3348,#121722 45%,#232c3e);
+    box-shadow:0 34px 80px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.09),
+      inset 0 1px 0 rgba(255,255,255,.18);
+    position:relative;
+  }
+  .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:#000}
+  .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .screen::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 26%,transparent 62%,rgba(0,0,0,.52))}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:118px;height:26px;background:#0a0d14;border-radius:0 0 18px 18px;z-index:3}
+  .live-tag{position:absolute;top:44px;left:22px;z-index:3;display:flex;align-items:center;gap:7px;
+    background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:6px 13px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:700;letter-spacing:1.4px;color:#fff}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 9px #ff5a5a}
+  .hold{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+    text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+  .hold .ring{width:54px;height:54px;margin:0 auto 9px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;font-size:19px;
+    background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+  .hold span{font-size:14px;letter-spacing:1.2px;font-weight:600}
+
+  /* 右侧要点 */
+  .points{flex:1;display:flex;flex-direction:column;gap:26px}
+  .pt{display:flex;gap:18px;align-items:flex-start}
+  .pt .ico{width:52px;height:52px;border-radius:15px;flex-shrink:0;display:grid;place-items:center;font-size:23px;
+    background:linear-gradient(135deg,rgba(91,140,255,.26),rgba(139,108,255,.16));
+    border:1px solid rgba(120,150,255,.24)}
+  .pt h4{font-size:23px;font-weight:750;margin-bottom:7px;letter-spacing:.2px}
+  .pt p{font-size:16px;color:#8d9bb3;line-height:1.62}
+  .arrow{display:flex;align-items:center;gap:12px;margin:2px 0 2px 6px}
+  .arrow .chip{font-size:15px;color:#a9c0ff;font-weight:600;letter-spacing:.4px}
+  .arrow .duo{opacity:.95}
+
+  /* 底部 */
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:40px;
+    padding-top:38px;border-top:1px solid rgba(255,255,255,.1)}
+  .cta-left{flex:1}
+  .price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .price-tag{font-size:15px;color:#4fe0cb;background:rgba(53,214,192,.13);
+    border:1px solid rgba(53,214,192,.3);padding:5px 13px;border-radius:8px;font-weight:600}
+  .site{font-size:25px;font-weight:700;letter-spacing:.3px}
+  .site-sub{font-size:15px;color:#7a879e;margin-top:8px;letter-spacing:.4px}
+  .qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+  .qr-box img{width:172px;height:auto;border-radius:10px;background:#fff;padding:7px;
+    box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .qr-box span{font-size:14px;color:#8290a6;letter-spacing:.5px}
+</style>
+</head>
+<body>
+  <div class="g1"></div><div class="g2"></div><div class="g3"></div>
+
+  <div class="poster">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="mark">◈</div>
+        <div>
+          <div class="bname">实况图片转换</div>
+          <div class="ben">LIVE PHOTO CONVERT</div>
+        </div>
+      </div>
+      <div class="badge">Windows 版已上线</div>
+    </div>
+
+    <div class="head">
+      <div class="t1">换手机，<br>别丢掉<span class="hi">那两秒的动</span></div>
+      <div class="t2">安卓动态照片 ⇄ iPhone 实况照片，双向无损互转<br>华为 · 小米 · 荣耀 · OPPO · vivo · 三星 · Pixel 全品牌支持</div>
+    </div>
+
+    <div class="main">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <img src="assets/demo-still.jpg" alt="">
+            <div class="live-tag"><span class="live-dot"></span>LIVE</div>
+            <div class="hold">
+              <div class="ring">⊙</div>
+              <span>长按看动 · 2.4 秒</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="points">
+        <div class="pt">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5Z" stroke="#9dbaff" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h4>画质不损失</h4>
+            <p>不为「能播」重新压一遍，<br>转完和手机里的清晰度一致</p>
+          </div>
+        </div>
+        <div class="arrow">
+          <span class="chip">安卓</span>
+          <svg class="duo" width="132" height="20" viewBox="0 0 132 20" fill="none">
+            <path d="M8 5h108M116 5l-7-4M116 5l-7 4" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M124 15H16M16 15l7 4M16 15l7-4" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="g1" x1="0" y1="10" x2="132" y2="10" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5b8cff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#6f9bff"/><stop offset="1" stop-color="#4fe0cb"/>
+            </linearGradient></defs>
+          </svg>
+          <span class="chip">iPhone</span>
+        </div>
+        <div class="pt">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.6 20 6v6.2c0 4.9-3.4 8.3-8 9.6-4.6-1.3-8-4.7-8-9.6V6l8-3.4Z" stroke="#9dbaff" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.6 12 2.4 2.4 4.4-4.6" stroke="#4fe0cb" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h4>坏文件不外流</h4>
+            <p>每张写完当场验一遍，<br>打不开的绝不给你</p>
+          </div>
+        </div>
+        <div class="pt">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="10.5" rx="3" stroke="#9dbaff" stroke-width="1.9"/><path d="M8.2 10V7.6a3.8 3.8 0 0 1 7.6 0V10" stroke="#9dbaff" stroke-width="1.9"/><circle cx="12" cy="15.2" r="1.5" fill="#4fe0cb"/></svg></div>
+          <div>
+            <h4>照片不出本机</h4>
+            <p>没有账号、不上传、无云端，<br>断网也能用</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="cta-left">
+        <div class="price-row">
+          <span class="price-tag">¥98 一次买断 · 不订阅</span>
+        </div>
+        <div class="site">xiawang.online/livephoto</div>
+        <div class="site-sub">HEIC / JPG + MOV&nbsp;&nbsp;⇄&nbsp;&nbsp;MP4 / Motion Photo</div>
+        <div class="site-sub">Windows 10 / 11 · 本地运行 · 无需注册</div>
+      </div>
+      <div class="qr-box">
+        <img src="docs/qrcode.png" alt="二维码">
+        <span>扫码咨询 · 备注「实况」</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

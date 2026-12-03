@@ -1,0 +1,4 @@
+node_modules/
+assets_tmp/
+.DS_Store
+*.log
