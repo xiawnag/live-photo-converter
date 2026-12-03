@@ -6,7 +6,7 @@
 
 双向互转 · 批量处理 · 保持原画质 · Windows / macOS 桌面客户端
 
-[官网下载](https://example.com) · [使用说明](https://example.com/docs) · [问题反馈](../../issues)
+[官网下载](https://xiawang.online/livephoto/) · [问题反馈](../../issues)
 
 </div>
 
@@ -72,7 +72,7 @@ iPhone 拍的**实况照片（Live Photo）**，本质是「一张照片 + 一�
 
 > 客户端在官网提供，支持 Windows 10/11 与 macOS 12 及以上。
 
-**👉 [前往官网下载](https://example.com)**
+**👉 [前往官网下载](https://xiawang.online/livephoto/)**
 
 安装包分两个平台，官网会自动识别你的系统给出对应版本。免费试用，批量转换无功能限制。
 
