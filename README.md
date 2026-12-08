@@ -76,6 +76,23 @@ iPhone 拍的**实况照片（Live Photo）**，本质是「一张照片 + 一�
 
 一次买断，不订阅。装好即可使用全部功能，批量转换没有次数限制。
 
+## 你可能这样搜（常见叫法）
+
+同一件事，大家的叫法差得挺远。下面这些说法指的都是本工具能做的事——如果你是从搜索引擎点进来的，对一下表就知道找对了没有。
+
+| 你可能搜的 | 说的是 | 对应功能 |
+| --- | --- | --- |
+| 苹果实况转安卓、实况照片转安卓、iPhone 实况转安卓 | 苹果 → 安卓 | 转成安卓能播的格式 |
+| 实况照片转视频、实况照片导出视频、实况照片怎么保存成视频 | 苹果 → 视频 | 输出 MP4 |
+| 安卓视频转实况、视频转实况照片、安卓实况转苹果 | 安卓 → 苹果 | 生成实况照片 |
+| 动态照片转换、安卓动态照片转到苹果、Motion Photo 转换 | 动态照片互转 | 双向 |
+| 苹果换安卓 实况照片 丢失、换手机后实况照片不动了 | 换机迁移 | 批量转一遍即可 |
+| 实况照片转华为、实况照片转小米、实况照片转三星 | 按品牌 | 输出通用格式 |
+| HEIC 转 MP4、MOV 转 MP4、实况照片提取视频 | 拆包取视频 | 分离静图与视频 |
+| 苹果实况转 GIF、Live Photo 转 GIF | 转动图 | 输出 GIF |
+| Live Photo to Android、Android to Live Photo、Live Photo Converter | 英文说法 | 同上 |
+| 實況照片轉安卓、蘋果實況轉安卓、動態照片轉換 | 繁体说法 | 同上 |
+
 ## 常见问题
 
 **转换后画质会下降吗？**
@@ -115,4 +132,4 @@ iPhone 拍的**实况照片（Live Photo）**，本质是「一张照片 + 一�
 
 ---
 
-<sub>关键词：实况照片转换 / Live Photo Converter / 苹果实况转安卓 / 安卓动态照片转苹果 / Motion Photo / HEIC to MP4 / Live Photo to Android / Android to Live Photo / 实况照片导出 / 动态照片转换工具</sub>
+<sub>关键词：实况照片转换 / 实况照片转视频 / 视频转实况照片 / 实况照片转 MP4 / 实况照片导出视频 / 实况转安卓 / 苹果实况转安卓 / 安卓实况转苹果 / 动态照片转换 / 动态照片转实况 / 苹果换安卓 实况照片 / 实况照片 转 视频 / 实况照片 转换 工具 / 实况照片转华为 / 实况照片转小米 / 实况照片转三星 / Live Photo Converter / Live Photo to Video / Live Photo to Android / Android to Live Photo / Video to Live Photo / Motion Photo Converter / HEIC to MP4 / MOV to MP4 / Live Photo Windows / 實況照片轉換 / 蘋果實況轉安卓</sub>
